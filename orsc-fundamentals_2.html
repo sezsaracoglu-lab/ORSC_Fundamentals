@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORSC Fundamentals — Systems Coaching Study Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0e0c;
+  --bg-card: #1a1816;
+  --bg-card-hover: #211f1b;
+  --gold: #c9a96e;
+  --gold-dim: #a08550;
+  --gold-glow: rgba(201,169,110,0.12);
+  --text: #e8e0d4;
+  --text-dim: #9e9588;
+  --text-bright: #f5f0e8;
+  --border: #2e2a24;
+  --branch1: #c9a96e; /* RSI & Systems Thinking */
+  --branch2: #7eb8a0; /* Third Entity */
+  --branch3: #b07eab; /* Metaskills */
+  --branch4: #6ea3c9; /* Systems Entry */
+  --branch5: #c97e7e; /* Alignment & Conflict */
+  --branch6: #c9b86e; /* Toxicity & Positivity */
+  --branch7: #7e8ec9; /* Constellations */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --radius: 8px;
+  --transition: 0.3s ease;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 4px; }
+
+/* ── TOP NAV ── */
+.topnav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(15,14,12,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 56px;
+  font-family: var(--font-heading);
+}
+.topnav-brand {
+  font-size: 18px; font-weight: 700; color: var(--gold);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.topnav-links { display: flex; gap: 4px; }
+.topnav-links a {
+  padding: 8px 18px; border-radius: 6px;
+  color: var(--text-dim); text-decoration: none;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.topnav-links a:hover, .topnav-links a.active {
+  color: var(--gold); background: var(--gold-glow);
+}
+.search-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 14px;
+  color: var(--text); font-family: var(--font-body);
+  font-size: 13px; width: 220px; outline: none;
+}
+.search-box:focus { border-color: var(--gold-dim); }
+
+/* ── PILLAR SECTIONS ── */
+.pillar { display: none; padding: 32px 24px 80px; max-width: 1200px; margin: 0 auto; }
+.pillar.active { display: block; }
+
+/* ── SECTION HEADINGS ── */
+h1.pillar-title {
+  font-family: var(--font-heading); font-size: 42px; font-weight: 700;
+  color: var(--gold); margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.pillar-subtitle {
+  font-size: 16px; color: var(--text-dim); margin-bottom: 40px;
+  font-style: italic; font-family: var(--font-heading); font-size: 20px;
+}
+h2.section-title {
+  font-family: var(--font-heading); font-size: 28px; font-weight: 700;
+  color: var(--text-bright); margin: 40px 0 16px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+h3 {
+  font-family: var(--font-heading); font-size: 22px; font-weight: 600;
+  color: var(--gold); margin: 24px 0 12px;
+}
+
+/* ── BRANCH TAGS ── */
+.branch-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.bt-1 { background: rgba(201,169,110,0.15); color: var(--branch1); }
+.bt-2 { background: rgba(126,184,160,0.15); color: var(--branch2); }
+.bt-3 { background: rgba(176,126,171,0.15); color: var(--branch3); }
+.bt-4 { background: rgba(110,163,201,0.15); color: var(--branch4); }
+.bt-5 { background: rgba(201,126,126,0.15); color: var(--branch5); }
+.bt-6 { background: rgba(201,184,110,0.15); color: var(--branch6); }
+.bt-7 { background: rgba(126,142,201,0.15); color: var(--branch7); }
+
+/* ── MIND MAP ── */
+.mindmap-container {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  margin-bottom: 40px; overflow-x: auto;
+}
+.mindmap-svg { width: 100%; max-width: 900px; margin: 0 auto; display: block; }
+
+/* ── CONTEXT BOX ── */
+.context-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius); padding: 24px 28px;
+  margin-bottom: 32px;
+}
+.context-box h3 { margin-top: 0; }
+.context-box p { margin-bottom: 12px; }
+.elevator-pitch {
+  background: var(--gold-glow); border-radius: var(--radius);
+  padding: 16px 20px; margin-top: 12px;
+  font-style: italic; font-family: var(--font-heading); font-size: 17px;
+  color: var(--text-bright); line-height: 1.7;
+}
+
+/* ── CONCEPT CARDS ── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-bottom: 32px; }
+
+.concept-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: var(--transition);
+}
+.concept-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+
+.concept-card-header {
+  padding: 16px 20px 12px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.concept-card-header h4 {
+  font-family: var(--font-heading); font-size: 19px; font-weight: 700;
+  color: var(--text-bright); flex: 1;
+}
+.concept-card-header .icon { font-size: 16px; margin-right: 8px; }
+.toggle-arrow {
+  color: var(--gold-dim); font-size: 18px;
+  transition: transform 0.3s;
+  flex-shrink: 0; margin-left: 12px; margin-top: 2px;
+}
+.concept-card.open .toggle-arrow { transform: rotate(180deg); }
+
+.concept-card-body {
+  display: none; padding: 0 20px 20px;
+}
+.concept-card.open .concept-card-body { display: block; }
+
+.card-section { margin-bottom: 14px; }
+.card-section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+}
+.card-section p { font-size: 14px; color: var(--text); }
+
+/* ── EXERCISE CARDS ── */
+.exercise-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 16px; transition: var(--transition);
+}
+.exercise-card:hover { border-color: var(--gold-dim); }
+
+.exercise-header {
+  padding: 16px 20px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.exercise-header-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+.exercise-header h4 {
+  font-family: var(--font-heading); font-size: 19px; font-weight: 700;
+  color: var(--text-bright);
+}
+.exercise-header .tool-icon { font-size: 18px; }
+.difficulty-tag {
+  font-size: 10px; font-weight: 700; padding: 3px 8px;
+  border-radius: 10px; letter-spacing: 0.5px; text-transform: uppercase;
+  flex-shrink: 0;
+}
+.diff-foundational { background: rgba(126,184,160,0.2); color: #7eb8a0; }
+.diff-intermediate { background: rgba(201,169,110,0.2); color: var(--gold); }
+.diff-advanced { background: rgba(201,126,126,0.2); color: #c97e7e; }
+
+.exercise-body { display: none; padding: 0 20px 20px; }
+.exercise-card.open .exercise-body { display: block; }
+.exercise-card.open .toggle-arrow { transform: rotate(180deg); }
+
+.step-list { counter-reset: step; padding-left: 0; list-style: none; }
+.step-list li {
+  counter-increment: step; padding: 8px 0 8px 36px;
+  position: relative; font-size: 14px; border-bottom: 1px solid rgba(46,42,36,0.5);
+}
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 8px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--gold-glow); color: var(--gold);
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.tip-box {
+  background: rgba(201,169,110,0.08); border-left: 3px solid var(--gold);
+  padding: 12px 16px; margin-top: 12px; border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 13px;
+}
+.tip-box strong { color: var(--gold); }
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px;
+  padding: 16px; background: var(--bg-card); border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.filter-bar label { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-right: 8px; align-self: center; }
+.filter-btn {
+  padding: 5px 14px; border-radius: 16px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-dim);
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--gold); color: var(--gold); background: var(--gold-glow);
+}
+
+/* ── CASE STUDY BOXES ── */
+.case-box {
+  background: rgba(110,163,201,0.06); border: 1px solid rgba(110,163,201,0.2);
+  border-radius: var(--radius); padding: 16px 20px; margin-top: 16px;
+}
+.case-box h5 {
+  font-family: var(--font-heading); font-size: 15px; font-weight: 700;
+  color: #6ea3c9; margin-bottom: 8px;
+}
+.case-box p { font-size: 13px; margin-bottom: 6px; }
+.case-box strong { color: var(--text-bright); }
+
+/* ── VISUAL DIAGRAM BOXES ── */
+.diagram-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px; margin: 16px 0;
+  text-align: center;
+}
+.diagram-box svg { max-width: 100%; }
+
+/* ── EXERCISE VISUALS ── */
+.exercise-visual {
+  background: rgba(15,14,12,0.6); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin: 16px 0 20px;
+  text-align: center;
+}
+.exercise-visual svg { max-width: 100%; height: auto; }
+.exercise-visual .vis-caption {
+  font-size: 11px; color: var(--text-dim); margin-top: 10px;
+  font-style: italic; font-family: var(--font-heading); font-size: 13px;
+}
+.visual-flow {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  margin: 16px 0;
+}
+.flow-step {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  flex: 1; min-width: 160px; max-width: 240px; text-align: center;
+}
+.flow-step .flow-num {
+  display: inline-block; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gold-glow); color: var(--gold); font-weight: 700;
+  font-size: 13px; line-height: 28px; margin-bottom: 6px;
+}
+.flow-step .flow-label {
+  font-family: var(--font-heading); font-weight: 700; font-size: 15px;
+  color: var(--text-bright); margin-bottom: 4px;
+}
+.flow-step .flow-desc { font-size: 12px; color: var(--text-dim); }
+.flow-arrow { align-self: center; color: var(--gold-dim); font-size: 22px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .topnav { padding: 0 12px; flex-wrap: wrap; height: auto; padding: 8px 12px; }
+  .topnav-links { order: 3; width: 100%; justify-content: center; padding-top: 4px; }
+  .search-box { width: 140px; }
+  h1.pillar-title { font-size: 30px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .pillar { padding: 20px 14px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ TOP NAVIGATION ════════════ -->
+<nav class="topnav">
+  <div class="topnav-brand">ORSC Fundamentals</div>
+  <div class="topnav-links">
+    <a onclick="showPillar('p1')" id="nav-p1" class="active">Big Picture</a>
+    <a onclick="showPillar('p2')" id="nav-p2">Concepts</a>
+    <a onclick="showPillar('p3')" id="nav-p3">Application Lab</a>
+  </div>
+  <input type="text" class="search-box" placeholder="Search concepts…" oninput="searchAll(this.value)">
+</nav>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PILLAR 1 — BIG PICTURE                                  -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="pillar active" id="p1">
+  <h1 class="pillar-title">Big Picture</h1>
+  <p class="pillar-subtitle">The System — How Everything Connects</p>
+
+  <!-- MIND MAP -->
+  <div class="mindmap-container">
+    <svg class="mindmap-svg" viewBox="0 0 920 520" xmlns="http://www.w3.org/2000/svg">
+      <!-- Centre -->
+      <ellipse cx="460" cy="260" rx="100" ry="44" fill="#1a1816" stroke="#c9a96e" stroke-width="2.5"/>
+      <text x="460" y="253" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="16" font-weight="700">Relationship</text>
+      <text x="460" y="273" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="16" font-weight="700">Systems Coaching</text>
+
+      <!-- Branch 1 — RSI & Systems Thinking -->
+      <line x1="360" y1="250" x2="110" y2="80" stroke="#c9a96e" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="110" cy="80" rx="90" ry="30" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+      <text x="110" y="76" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="11" font-weight="700">RSI &amp; Systems</text>
+      <text x="110" y="90" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="11" font-weight="700">Thinking</text>
+
+      <!-- Branch 2 — Third Entity -->
+      <line x1="410" y1="220" x2="260" y2="60" stroke="#7eb8a0" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="260" cy="60" rx="80" ry="30" fill="#1a1816" stroke="#7eb8a0" stroke-width="1.5"/>
+      <text x="260" y="56" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="11" font-weight="700">Third Entity &amp;</text>
+      <text x="260" y="70" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="11" font-weight="700">Voice of System</text>
+
+      <!-- Branch 3 — Metaskills -->
+      <line x1="510" y1="220" x2="660" y2="55" stroke="#b07eab" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="660" cy="55" rx="70" ry="28" fill="#1a1816" stroke="#b07eab" stroke-width="1.5"/>
+      <text x="660" y="60" text-anchor="middle" fill="#b07eab" font-family="DM Sans" font-size="12" font-weight="700">Metaskills</text>
+
+      <!-- Branch 4 — Systems Entry -->
+      <line x1="560" y1="260" x2="810" y2="130" stroke="#6ea3c9" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="810" cy="130" rx="80" ry="28" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+      <text x="810" y="135" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="12" font-weight="700">Systems Entry</text>
+
+      <!-- Branch 5 — Alignment & Conflict -->
+      <line x1="530" y1="295" x2="790" y2="380" stroke="#c97e7e" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="790" cy="380" rx="90" ry="28" fill="#1a1816" stroke="#c97e7e" stroke-width="1.5"/>
+      <text x="790" y="376" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="11" font-weight="700">Alignment &amp;</text>
+      <text x="790" y="390" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="11" font-weight="700">Conflict</text>
+
+      <!-- Branch 6 — Toxicity & Positivity -->
+      <line x1="420" y1="302" x2="310" y2="440" stroke="#c9b86e" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="310" cy="440" rx="90" ry="28" fill="#1a1816" stroke="#c9b86e" stroke-width="1.5"/>
+      <text x="310" y="436" text-anchor="middle" fill="#c9b86e" font-family="DM Sans" font-size="11" font-weight="700">Toxicity &amp;</text>
+      <text x="310" y="450" text-anchor="middle" fill="#c9b86e" font-family="DM Sans" font-size="11" font-weight="700">Positivity</text>
+
+      <!-- Branch 7 — Constellations -->
+      <line x1="375" y1="280" x2="120" y2="380" stroke="#7e8ec9" stroke-width="1.5" opacity="0.5"/>
+      <ellipse cx="120" cy="380" rx="85" ry="28" fill="#1a1816" stroke="#7e8ec9" stroke-width="1.5"/>
+      <text x="120" y="376" text-anchor="middle" fill="#7e8ec9" font-family="DM Sans" font-size="11" font-weight="700">Constellations &amp;</text>
+      <text x="120" y="390" text-anchor="middle" fill="#7e8ec9" font-family="DM Sans" font-size="11" font-weight="700">Revealing</text>
+    </svg>
+  </div>
+
+  <!-- CENTRAL QUESTIONS -->
+  <div class="context-box">
+    <h3>Central Question</h3>
+    <p><strong>How do we coach the relationship itself — rather than the individuals — so that the system can reveal itself to itself and evolve?</strong></p>
+
+    <h3 style="margin-top:20px">Why It Matters</h3>
+    <p>Individual coaching powerfully supports one person's growth. But that person lives inside relationship systems — families, teams, organisations — which can either amplify or resist that change. ORSC provides the tools, principles and philosophical stance to work with the <em>whole</em> web of relationships as a single, intelligent, evolving entity. For practitioners, this is the paradigm shift from coaching the spider to coaching the web.</p>
+
+    <h3 style="margin-top:20px">Connection to Broader ORSC Methodology</h3>
+    <p>Fundamentals is the gateway module. It introduces the five RSI principles, the seven metaskills, the Third Entity paradigm, systems entry protocols, alignment coaching, team toxins, constellations, and reading the Emotional Field. These foundations underpin every subsequent ORSC dimension: Intelligence (managing change), Geography (roles, lands, diversity), and Path (visioning, dreaming, purpose).</p>
+
+    <div class="elevator-pitch">
+      <strong>Elevator Pitch:</strong> "We are all part of systems — teams, partnerships, families — and those systems have their own voice and intelligence. ORSC teaches you to hear that voice, reveal the system to itself, and create the conditions for it to find its own answers. Rather than coaching individuals within the system, we coach the relationship itself."
+    </div>
+  </div>
+
+  <!-- BRANCH OVERVIEW -->
+  <h2 class="section-title">The Seven Thematic Branches</h2>
+
+  <div class="card-grid">
+    <div class="concept-card open" data-search="rsi systems thinking intelligence emotional social">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">🧠</span> <span class="branch-tag bt-1">Branch 1</span> RSI &amp; Systems Thinking</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>The philosophical bedrock: relationship systems consist of interdependent elements with a common focus. The coach's job is to reveal the system to itself. RSI (Relationship Systems Intelligence) evolves beyond EQ and Social Intelligence to encompass the capacity to identify with and collaborate with groups and systems as a whole.</p>
+        <p><strong>Key concepts:</strong> 5 RSI Principles, EQ → SI → RSI progression, systems thinking, General Systems Theory contributions, the net metaphor, Process Work foundations.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="third entity voice system relationship client">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">🔮</span> <span class="branch-tag bt-2">Branch 2</span> Third Entity &amp; Voice of the System</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>The paradigm shift that distinguishes ORSC: in every relationship there exists a Third Entity — the relationship itself — that is separate from the individuals. It has its own voice, needs, and wisdom. The coach's primary allegiance is to this entity, not to individual players.</p>
+        <p><strong>Key concepts:</strong> Third Entity, Voice of the System (VOS), Emotional Field (EF), the conductor metaphor, spider web analogy.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="metaskills heart deep democracy playfulness respect collaboration inquiry commitment">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">🌀</span> <span class="branch-tag bt-3">Branch 3</span> Metaskills</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>The "being" dimension of coaching: the attitude, stance, or philosophical "come-from" place the coach holds. Metaskills create intentional emotional fields that perfume the work. Seven named metaskills form the foundation; Deep Democracy and Enquiry/Awareness are the Fundamentals focus.</p>
+        <p><strong>Key concepts:</strong> Heart, Deep Democracy, Playfulness, Respect, Collaboration/Partnership, Inquiry/Awareness, Commitment.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="systems entry DTA DCA designing alliance discovery assessment">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">🚪</span> <span class="branch-tag bt-4">Branch 4</span> Systems Entry</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>The three-part gateway to working with any system: (1) Designing the Team Alliance (DTA) — the system designs its culture and co-responsibility; (2) Designing the Coaching Alliance (DCA) — the coach aligns with the system; (3) Discovery — assessments, goals, ethical dilemmas. These three elements happen simultaneously in real practice.</p>
+        <p><strong>Key concepts:</strong> DTA, DCA, no-secrets rule, co-responsibility, red flags, nested systems, dual role ethics.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="alignment conflict positions interests ventilation mediation">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">⚖️</span> <span class="branch-tag bt-5">Branch 5</span> Alignment &amp; Conflict</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>Alignment is not agreement — it is consciously agreeing to move in the same direction. Drawn from mediation, this branch distinguishes positions (fixed solutions) from interests (underlying values). Through bilateral ventilation, finding common interests, and putting the problem "out in front," the coach transforms opponents into collaborators.</p>
+        <p><strong>Key concepts:</strong> Positions vs. interests, bilateral ventilation, calling forth, higher ground, put it out in front, conflict protocols.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="toxicity positivity gottman horsemen blaming defensiveness contempt stonewalling 5:1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">⚠️</span> <span class="branch-tag bt-6">Branch 6</span> Toxicity &amp; Positivity</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>Grounded in Gottman's decades of empirical marital research (generalisable to all teams): stable relationships maintain a 5:1 ratio of positive to negative interactions. The Four Horsemen — Blaming, Defensiveness, Contempt, Stonewalling — plus Flooding predict relationship failure. Increasing positivity and reducing toxicity are the two most powerful coaching levers.</p>
+        <p><strong>Key concepts:</strong> 5:1 ratio, Four Horsemen/team toxins, antidotes, repair bids, perpetual vs. solvable problems, Original Myth.</p>
+      </div>
+    </div>
+
+    <div class="concept-card" data-search="constellations revealing system informal constellation emotional field">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">✨</span> <span class="branch-tag bt-7">Branch 7</span> Constellations &amp; Revealing</h4>
+        <span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <p>Constellations are visual/physical representations of a system's current state around a topic. ORSC's non-interpretive approach (distinct from Hellinger) uses constellations as the essential language of systems — the natural propensity of systems to organise themselves. Forms include informal, phone/object-based, and paper constellations. Reading the Emotional Field is the moment-to-moment practice of naming the system's weather.</p>
+        <p><strong>Key concepts:</strong> Current vs. desired constellation, voting with feet, establishing/unfolding/resolving questions, EF reading.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PILLAR 2 — CONCEPTS                                     -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="pillar" id="p2">
+  <h1 class="pillar-title">Concepts</h1>
+  <p class="pillar-subtitle">The Knowledge — 25 High-Yield Concept Cards</p>
+
+  <div class="card-grid" id="conceptGrid">
+
+    <!-- ─── 1 ─── -->
+    <div class="concept-card" data-search="relationship system definition interdependent" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Relationship System</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A set of interdependent elements or players with a common focus or identity.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Any group of people who are connected and working toward something together — a couple, a family, a project team, an organisation. What happens to one part ripples through all parts, like a spider web.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A leadership team of six where one member's sudden resignation changes the workload, morale, and dynamics for everyone else — the web distorts when one strand is removed.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>At the very start of any engagement, to establish that your client is not Person A or Person B — your client is the relationship between them.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 2 ─── -->
+    <div class="concept-card" data-search="RSI relationship systems intelligence EQ SI" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Relationship Systems Intelligence (RSI)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The ability to interpret personal experience as belonging to the system, and to work skillfully with emotional aspects at all levels: self, other, and group/whole.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>EQ is knowing your own emotions. Social Intelligence is reading others. RSI takes the leap: you feel into the group as a living entity. Your frustration isn't just yours — it may be the system speaking through you.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team member feels inexplicable anxiety before a Monday meeting. Rather than treating it as personal, an RSI-aware coach explores: "What might the system be expressing through this anxiety?"</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Every time an individual presents an emotion or behaviour — the RSI lens asks whether this is a voice of the system, not just a personal issue.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 3 ─── -->
+    <div class="concept-card" data-search="five principles RSI unique identity voice deep democracy emergence roles" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> The Five RSI Principles</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>(1) Each system has its own unique identity. (2) Every member is a Voice of the System — practise Deep Democracy. (3) Systems are naturally intelligent, generative and creative. (4) Systems rely on roles — roles belong to the system, not individuals. (5) Systems are in a constant state of emergence.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>These five statements are the non-negotiable philosophical foundation. Without them, ORSC tools are just techniques. With them, every intervention has meaning: you trust the system's intelligence, hear all voices, see roles as systemic, and expect constant change.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A "difficult" team member is reframed: their dissent is a voice the system needs heard (Principle 2). The constant restructuring isn't chaos — it's emergence (Principle 5).</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Always. These principles should be running in the background of every coaching moment. They are the first thing to teach clients.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 4 ─── -->
+    <div class="concept-card" data-search="third entity relationship itself separate living breathing" data-branch="2">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> The Third Entity</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-2">Third Entity &amp; Voice of System</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A discrete, separate entity or field that exists alongside the people in a relationship. It is the relationship itself, experienced as having its own needs, wisdom, and voice distinct from its members.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>John, Paul, George and Ringo are individuals. The Beatles is the Third Entity. When coaching, you're working with The Beatles — not just four musicians. The relationship between people is a living thing with its own perspective.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>Two business partners are deadlocked. Stepping into the Third Entity position, they discover the partnership "knows" it needs both their strengths and wants them to stop competing.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Whenever individuals are stuck in their personal positions. The Third Entity offers a perspective beyond either party — and often holds the key to resolution.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 5 ─── -->
+    <div class="concept-card" data-search="emotional field EF weather energy atmosphere sensing" data-branch="2">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> The Emotional Field (EF)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-2">Third Entity &amp; Voice of System</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The energetic field being generated by the people in relationship. It is the emotional weather of the relationship — fluid, dynamic, and changing moment to moment.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>You already read this field instinctively — you walk into a room and feel whether people just had a fight. The EF is that palpable atmosphere, and ORSC trains you to name it out loud, which reveals the system to itself.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>"I'm sensing a heaviness between you two right now" or "The energy just shifted — what happened?" The coach acts like a weather reporter for the relationship's internal climate.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Continuously throughout every session. Reading and naming the EF is one of the coach's most powerful ongoing interventions — it creates awareness and choice.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 6 ─── -->
+    <div class="concept-card" data-search="voice of system VOS everyone member" data-branch="2">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Voice of the System (VOS)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-2">Third Entity &amp; Voice of System</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The information and wisdom that belongs to the Third Entity. Each member's personal experience is simultaneously a voice of the system — carrying data about what the system needs.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>When one team member complains about workload, that isn't just their problem — it may be the system signalling that it's overloaded. The coach's shift: from "Larry is frustrated" to "frustration lives in this system and Larry is expressing it."</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>An outlier on a team who consistently raises unpopular concerns. Rather than marginalising them, the systems coach recognises they are voicing something the system needs to hear.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When individual behaviour is being personalised or pathologised. The VOS reframe depersonalises the issue and opens systemic solutions.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 7 ─── -->
+    <div class="concept-card" data-search="metaskills attitude stance come from place philosophy coaching being" data-branch="3">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Metaskills</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-3">Metaskills</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The attitude, stance, philosophy or "come from" place the coach stands in when coaching. An intentional emotional field the coach creates to "perfume" the work.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Imagine rooms you can step into: one room is Heart, another is Playfulness, another Deep Democracy. The room you choose changes the atmosphere of the whole coaching session. The best tool in the world fails if the emotional atmosphere is wrong.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team is about to do their first toxins exercise. The coach deliberately steps into the metaskill of Playfulness — lightening the mood so that naming toxic behaviours feels safe rather than punitive.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Before every intervention. Ask yourself: "What room am I standing in? What atmosphere does this moment need?"</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 8 ─── -->
+    <div class="concept-card" data-search="deep democracy all voices heard unpopular crucial conversations" data-branch="3">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Deep Democracy</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-3">Metaskills</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The space where all voices can be heard — even the scary or unpopular ones. All voices must be heard for reality to be accurately represented.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Not the same as political democracy where majority rules. Deep Democracy holds that the dissenting voice, the quiet voice, the unpopular voice all carry data the system needs. Silencing them doesn't make the information disappear — it goes underground.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team votes 9-1 for a strategy. The systems coach doesn't move on. They turn to the one and say: "What does the system need us to hear from your position?" Often the outlier is sensing risk the majority has overlooked.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Whenever decisions are being made, when there's pressure to conform, when quiet members are disengaging, when the "elephant in the room" is being avoided.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 9 ─── -->
+    <div class="concept-card" data-search="DTA designing team alliance culture atmosphere co-responsibility" data-branch="4">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Designing the Team Alliance (DTA)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-4">Systems Entry</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The process whereby system members collaboratively design the culture, atmosphere, and agreements for how they want to be together — addressing both desired atmosphere and co-responsibility.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Before any content work, the team answers: "What kind of culture do we want? How do we want it to feel? What can we each be counted on for? How do we handle conflict?" This becomes their living contract.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A newly merged team designs their alliance: "We want an atmosphere of openness. We each commit to speaking directly rather than gossiping. When there's conflict, we'll name it within 24 hours." Posted on their team wall.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>The very first step of any engagement. Also used before any upcoming event — a difficult meeting, a merger, a mother-in-law visit. A living document to be revisited regularly.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 10 ─── -->
+    <div class="concept-card" data-search="DCA designing coaching alliance no secrets agenda client" data-branch="4">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Designing the Coaching Alliance (DCA)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-4">Systems Entry</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The agreement between coach and system about how coaching will work — including the no-secrets rule, client agenda, fees, session logistics, and the critical agreement that the system (not individuals) is the client.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>The coach aligns with the DTA — not with individual partners. The no-secrets rule means no partner can send a private email to the coach. This prevents collusion and keeps the coaching integrity clean.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>One team member tries to email the coach privately about a colleague. The coach reminds them of the no-secrets agreement and invites them to bring it to the whole team in the next session.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>ICF Core Competency (Establishing the Coaching Agreement). Critical for coaching accreditation and for maintaining ethical integrity throughout the engagement.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 11 ─── -->
+    <div class="concept-card" data-search="no secrets confidentiality dual role collusion ethics" data-branch="4">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> No Secrets Rule</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-4">Systems Entry</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>All participants share all information flowing between coach and clients. No partner may request that communications be held confidential from the other partners.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>The coaching is a transparent container. If you tell me something, your partner(s) will also know. This prevents me from being pulled into taking sides or holding information that creates power imbalances.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>CEO tries to give the team coach "private" information about a VP's upcoming termination. The coach declines and instead helps design how this information should be handled within the team system.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Must be established at the very first session. Without it, the coach risks dual-role violations and the entire coaching integrity is compromised.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 12 ─── -->
+    <div class="concept-card" data-search="alignment not agreement common direction interest position" data-branch="5">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Alignment</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-5">Alignment &amp; Conflict</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Consciously agreeing to move in the same direction. Not the same as agreement or harmony. To the degree alignment is present, the relationship is coachable.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>You can be aligned on a goal while disagreeing on the method. You can dislike each other yet align around the mission. Alignment exists on multiple levels and is always possible to the extent parties will allow its discovery.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>Two co-founders disagree bitterly on pricing strategy (positions). But both deeply want the company to succeed (common interest). That shared interest is their alignment — the bridge from which new solutions can emerge.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Any time there is conflict or disagreement. The coach's first move is to find where alignment already exists, then build from there.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 13 ─── -->
+    <div class="concept-card" data-search="positions interests mediation need value behind" data-branch="5">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Positions vs. Interests</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-5">Alignment &amp; Conflict</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A position is the solution a partner is invested in. An interest is the need or value behind the issue. Conflict mostly occurs around positions; common interests can usually be found underneath.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Position = "I want to move to the suburbs." Interest = "I want safety and space for our children." Two locked positions may hide a shared interest that opens entirely new solution space.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>Team members locked on whether to use Agile or Waterfall (positions). Underlying interest: both want reliable, predictable deliveries. That shared interest opens hybrid approaches neither had considered.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>During alignment coaching, specifically in the phase after bilateral ventilation, when the coach is listening for common ground beneath locked positions.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 14 ─── -->
+    <div class="concept-card" data-search="bilateral ventilation clearing airing emotions traffic cop" data-branch="5">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Bilateral Ventilation</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-5">Alignment &amp; Conflict</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A clearing technique where partners speak directly to the coach (not to each other) about the issue — using I-statements, in short bilateral "sound bites" — allowing each to witness the other's position without escalation.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>The coach becomes a traffic cop, regulating flow so both sides get equal air time in small chunks. The purpose is to let pressure out safely so the relationship doesn't explode.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>"Partner A, tell me how you feel about this." (2 minutes) "Partner B, when you hear that, what shows up for you?" (2 minutes) Back and forth, at least two rounds, before any problem-solving begins.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Phase 1 of alignment coaching. Essential before attempting to find common ground — people cannot align until they feel heard.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 15 ─── -->
+    <div class="concept-card" data-search="put problem out in front side by side team resolving" data-branch="5">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Put the Problem Out in Front</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-5">Alignment &amp; Conflict</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A physical and metaphorical technique: once alignment is found, the issue is moved from between the partners (separating them) to out in front (where they sit side by side tackling it together).</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Use a physical object to represent the issue. First let them tug it between them. Then literally move it in front of them both and pull their chairs side by side. Now they're a team, not opponents.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A stress ball representing "budget cuts" gets placed on the table in front of both partners. "You are now a team working on this together. What are your ideas?"</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>Phase 3 of alignment coaching — after ventilation and after common interests are identified. The physical shift powerfully reinforces the psychological shift.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 16 ─── -->
+    <div class="concept-card" data-search="team toxins four horsemen blaming defensiveness contempt stonewalling flooding" data-branch="6">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Team Toxins (Four Horsemen + Flooding)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-6">Toxicity &amp; Positivity</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Five toxic communication patterns: Blaming (attack, bullying), Defensiveness (deflection), Stonewalling (avoidance, disengagement), Contempt (hostile gossip, demeaning), and Flooding (emotional overwhelm that deskills members).</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Gottman's "Four Horsemen of the Apocalypse" adapted for teams, plus Flooding. Contempt is the most lethal. Everyone uses these occasionally — it's the steady, habitual use that destroys relationships.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team meeting where one person rolls their eyes (contempt) while another always deflects feedback with "but you also…" (defensiveness) and a third goes silent and disengages (stonewalling).</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When assessing team health, during the toxin grid exercise, when designing conflict protocols, and whenever the coach notices toxic patterns in real-time interaction.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 17 ─── -->
+    <div class="concept-card" data-search="5:1 ratio positive negative interactions gottman stable" data-branch="6">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> The 5:1 Positivity Ratio</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-6">Toxicity &amp; Positivity</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Stable, successful relationships maintain a ratio of approximately five positive interactions for every negative interaction. This ratio predicts relationship longevity and team performance.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Negativity isn't the problem — it's the ratio. Five deposits of appreciation, humour, support for every one withdrawal of criticism or conflict. Most effective lever: increase positivity (not just decrease negativity).</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A coach helps a team track their interaction ratio for a week. They discover they're at 1.5:1 — far below the 5:1 threshold. The DTA is redesigned to include explicit positivity practices.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When educating clients about relationship research, when the EF consistently feels heavy, when designing interventions to increase team health.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 18 ─── -->
+    <div class="concept-card" data-search="perpetual problems 69% managed not solved dialogue" data-branch="6">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Perpetual Problems (69%)</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-6">Toxicity &amp; Positivity</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Gottman's finding that 69% of all marital issues are perpetual — they recur for the life of the relationship. They can be managed through dialogue but cannot be "cured."</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Most conflicts won't be "solved." If you change relationships, you'll simply get a different set of perpetual issues. The coaching goal shifts from "fix it" to "manage it constructively." Behind every perpetual complaint is a disappointed dream.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A couple perpetually clashes over tidiness. Rather than solving it, the coach helps them find the disappointed dream behind the complaint (one partner's dream of peaceful home order) and create a constructive dialogue about it.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When clients expect you to "fix" their recurring issue. Normalising perpetual problems as typical releases enormous pressure and opens creative management strategies.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 19 ─── -->
+    <div class="concept-card" data-search="original myth meaning story inspiration what brought together" data-branch="6">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Original Myth</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-6">Toxicity &amp; Positivity</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The deep, meaningful story of what brought partners together — in the Joseph Campbell sense of myth as deep meaning, not untruth. All important relationships have an original myth.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Reconnecting with why you originally came together — the inspiration, the spark, the initial admiration — taps into a deep well of positivity. It's like jump-starting the fondness and appreciation system.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A burnt-out non-profit team reconnects with the original passion that brought each person to this work. The exercise reignites their purpose and softens the EF dramatically.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When positivity is depleted, when the fondness/appreciation system has faded, when a team needs to remember why they care. One of the most powerful warmers of the Emotional Field.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 20 ─── -->
+    <div class="concept-card" data-search="constellation visual representation current state organise topic" data-branch="7">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Constellations</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-7">Constellations &amp; Revealing</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A visual/physical representation of the current status of a system around a particular topic. The natural propensity of systems to organise and express themselves — like heavenly constellations around moons and suns.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Ask people to arrange themselves (or objects) in space to show how they relate to a topic. What gets revealed is how the system <em>actually</em> is, not how members <em>think</em> it is. Then invite them to show how they'd like it to be.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team is asked to position themselves relative to "our new strategy" based on their level of engagement. The visual instantly reveals who's close, who's distant, where clusters form — data that would take hours of discussion to surface verbally.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>To get a fast snapshot of system dynamics, to bypass verbal dominance and hear quiet voices, to create awareness that enables self-correction.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 21 ─── -->
+    <div class="concept-card" data-search="reveal system to itself primary job coach" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Reveal the System to Itself</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>The Relationship Systems Coach's primary job: by helping the system see itself — its strengths, obstacles, and potential — the coach creates the ground conditions for the system to find its own answers.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>You're not the expert with solutions. You're the mirror. Every tool in ORSC — from reading the EF to constellations to alignment coaching — is ultimately about making the system visible to its own members so they can self-correct.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>"I notice that every time the budget is mentioned, three of you look at the floor while two speak energetically. What's the system showing us right now?"</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>This is the through-line of all ORSC work. It's the "why" behind every "what" you do as a coach.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 22 ─── -->
+    <div class="concept-card" data-search="roles belong system not individuals leadership" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Roles Belong to the System</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Systems rely on roles for organisation and execution. Roles belong to the system, not to the individuals who inhabit them. Leadership itself is a role of the system.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>The "difficult one," the "peacemaker," the "visionary" — these are system roles that someone will fill regardless of who's on the team. If the current "difficult one" leaves, someone else will inherit the role. This depersonalises behaviour.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team scapegoats their "negative" member. The coach reframes: "What role is this person carrying for the system? If they left, who would become the new critic?"</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When individuals are being blamed for systemic dynamics. When leaders feel pressured to have all the answers. Reframing "their problem" as "a system role" opens new possibilities.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 23 ─── -->
+    <div class="concept-card" data-search="process work unfolding what is trying to happen tao mindell" data-branch="1">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Process Work &amp; "What Is Trying to Happen?"</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-1">RSI &amp; Systems Thinking</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A foundational stance derived from Arnold Mindell's Process Oriented Psychology: whatever is occurring is the beginning of something evolving; there is inherent wisdom in every event. The coach continually asks: "What is trying to happen?"</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Conflict isn't a problem — it's a signal that change is needed. Chaos isn't failure — it's emergence. The coach trusts the unfolding and steps fearlessly into it, curious about what the system is trying to express.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team meeting descends into heated argument. Rather than shutting it down, the coach holds the space and asks: "Something important is trying to emerge here. What is it?"</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>When things get uncomfortable, chaotic, or seem to go "off track." The ORSC coach's instinct is to lean in, not retreat — trusting the system's intelligence.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 24 ─── -->
+    <div class="concept-card" data-search="red flags refer mental illness addiction abuse power imbalance" data-branch="4">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Red Flags — When to Refer</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-4">Systems Entry</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>Conditions requiring referral to therapy or other professionals: active mental illness, active addiction, abuse (physical or emotional), gross power imbalance that cannot be designed around.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Coaching works with functioning systems that can form an alliance. When issues fall outside coaching's domain — addiction, abuse, severe mental illness — the ethical coach recognises the boundary and refers.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>During intake, a coach discovers one partner has an active alcohol dependency. The coach establishes that coaching can proceed alongside therapeutic support, but not as a substitute for it.</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>During discovery/assessments and throughout the coaching. It's an ethical obligation to have referral partnerships with therapists, mediators, and consultants ready.</p></div>
+      </div>
+    </div>
+
+    <!-- ─── 25 ─── -->
+    <div class="concept-card" data-search="conflict protocol COIN agreements how handle conflict constructive" data-branch="5">
+      <div class="concept-card-header" onclick="toggleCard(this)">
+        <h4><span class="icon">📖</span> Conflict Protocols</h4><span class="toggle-arrow">▾</span>
+      </div>
+      <div class="concept-card-body">
+        <span class="branch-tag bt-5">Alignment &amp; Conflict</span>
+        <div class="card-section"><div class="card-section-label">Definition</div><p>A specific DTA for conflict: the team's consciously designed agreements about how they will handle disagreement. Includes desired behaviours, unwanted behaviours, accountability measures, and consequences.</p></div>
+        <div class="card-section"><div class="card-section-label">Plain Language</div><p>Before conflict happens, the team decides the rules of engagement. Use COIN (Context, Observation, Impact, Next). Speak directly. No triangulating. No hostile gossip. When someone breaks an agreement, here's what we do.</p></div>
+        <div class="card-section"><div class="card-section-label">Example</div><p>A team's conflict protocol includes: "Use COIN for feedback. If you catch yourself gossiping, redirect yourself to the person. If flooded, take a 20-minute break. Review protocol monthly."</p></div>
+        <div class="card-section"><div class="card-section-label">When It Matters</div><p>After the team toxins exercise. When combined with alignment coaching, conflict protocols transform how teams handle disagreement — from destructive to constructive.</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PILLAR 3 — APPLICATION LAB                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<section class="pillar" id="p3">
+  <h1 class="pillar-title">Application Lab</h1>
+  <p class="pillar-subtitle">Pick, Plug &amp; Play — The Practitioner's Toolkit</p>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <label>Branch:</label>
+    <button class="filter-btn active" onclick="filterExercises('all',this)">All</button>
+    <button class="filter-btn" onclick="filterExercises('b2',this)">Third Entity</button>
+    <button class="filter-btn" onclick="filterExercises('b4',this)">Systems Entry</button>
+    <button class="filter-btn" onclick="filterExercises('b5',this)">Alignment</button>
+    <button class="filter-btn" onclick="filterExercises('b6',this)">Toxicity/Positivity</button>
+    <button class="filter-btn" onclick="filterExercises('b7',this)">Constellations</button>
+    <label style="margin-left:16px">Difficulty:</label>
+    <button class="filter-btn" onclick="filterExercises('foundational',this)">Foundational</button>
+    <button class="filter-btn" onclick="filterExercises('intermediate',this)">Intermediate</button>
+  </div>
+
+  <!-- ── EXERCISE 1: Third Entity (Individual) ── -->
+  <div class="exercise-card" data-branch="b2" data-diff="foundational" data-search="third entity exercise triangle positions EQ SI RSI individual">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-2">Third Entity</span><h4>Third Entity Exercise (Individual)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Broaden a client's awareness from their narrow personal viewpoint, to their partner's perspective, to the voice of the relationship itself.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 500 340" xmlns="http://www.w3.org/2000/svg" style="max-width:460px">
+          <!-- Triangle -->
+          <polygon points="250,45 80,280 420,280" fill="none" stroke="#c9a96e" stroke-width="2" stroke-dasharray="8,4" opacity="0.4"/>
+          <!-- Position 3 — Third Entity (top) -->
+          <circle cx="250" cy="45" r="38" fill="#1a1816" stroke="#7eb8a0" stroke-width="2.5"/>
+          <text x="250" y="38" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="10" font-weight="700">POSITION 3</text>
+          <text x="250" y="52" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9">Third Entity</text>
+          <text x="250" y="63" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="8">(RSI)</text>
+          <!-- Position 1 — Self (bottom left) -->
+          <circle cx="80" cy="280" r="38" fill="#1a1816" stroke="#c9a96e" stroke-width="2.5"/>
+          <text x="80" y="273" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10" font-weight="700">POSITION 1</text>
+          <text x="80" y="287" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9">Self / My Side</text>
+          <text x="80" y="298" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8">(EQ)</text>
+          <!-- Position 2 — Other (bottom right) -->
+          <circle cx="420" cy="280" r="38" fill="#1a1816" stroke="#6ea3c9" stroke-width="2.5"/>
+          <text x="420" y="273" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="10" font-weight="700">POSITION 2</text>
+          <text x="420" y="287" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="9">Partner's Side</text>
+          <text x="420" y="298" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8">(SI)</text>
+          <!-- Position 4 — Return (annotated at Pos 1) -->
+          <rect x="8" y="215" width="70" height="28" rx="4" fill="rgba(201,126,126,0.15)" stroke="#c97e7e" stroke-width="1"/>
+          <text x="43" y="227" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="8" font-weight="600">POS 4: RETURN</text>
+          <text x="43" y="237" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="7">New Insight + Action</text>
+          <line x1="78" y1="235" x2="55" y2="260" stroke="#c97e7e" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Movement arrows -->
+          <path d="M110,265 L220,70" fill="none" stroke="#c9a96e" stroke-width="1.5" marker-end="url(#arrowGold)" opacity="0.5"/>
+          <path d="M280,70 L390,265" fill="none" stroke="#6ea3c9" stroke-width="1.5" opacity="0.5"/>
+          <path d="M390,265 L130,265" fill="none" stroke="#b07eab" stroke-width="1.5" opacity="0.4"/>
+          <!-- Arrow defs -->
+          <defs><marker id="arrowGold" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#c9a96e" opacity="0.6"/></marker></defs>
+          <!-- Labels -->
+          <text x="250" y="330" text-anchor="middle" fill="#9e9588" font-family="Cormorant Garamond" font-size="13" font-style="italic">The client moves through all four positions sequentially</text>
+        </svg>
+        <div class="vis-caption">The Third Entity Triangle — four positions mapping EQ → SI → RSI → Integration</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>When a client is stuck in their own position on a relational issue; when you want to develop their RSI; when there's a mild disagreement in an important relationship.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Physically moving through three positions (self → other → Third Entity) activates EQ, then SI, then RSI sequentially. The embodied shift makes the perspective change tangible, not just intellectual.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Ask the client to think of an important relationship with a mild hot spot. <strong>This must be a relationship they care about.</strong> Set up a triangle in the room.</li>
+          <li><strong>Position 1 (Self — EQ):</strong> Client stands in their corner. "Imagine your partner opposite you. Speak directly to them — tell them your feelings and opinions. Take your own side firmly!" Ask: <em>"What do you feel? What do you want?"</em></li>
+          <li><strong>Position 2 (Other — SI):</strong> Client moves to partner's corner. "Let yourself really become your partner. Feel how they stand, what they feel in their body. Take on their side firmly." Watch for the client sliding back into their own position — if so, return them to Position 1 to clear, then try again. Ask: <em>"What do you feel? What do you want?"</em></li>
+          <li><strong>Position 3 (Third Entity — RSI):</strong> Client moves to the apex of the triangle. "This is where the relationship lives. Hold your hands out as if putting an arm around each person — they are your people! Become the relationship." Ask: <em>"What does the relationship feel watching these two? What does it know that they don't? What does it need from them?"</em></li>
+          <li><strong>Position 4 (Return to Self):</strong> Client returns to their original corner. "What is new for you? What is one action step you can take knowing what you know now?"</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>The client discovers insights unavailable from their personal position. Typically, the Third Entity voice is wiser, more compassionate, and more solution-oriented than either individual position. Clients gain empathy, depersonalise the conflict, and identify concrete next steps.</p></div>
+      <div class="tip-box"><strong>Facilitator Tips:</strong> Keep it feeling/intuitive — the coach needs very little story. If a client cannot genuinely take the partner's position, that itself is diagnostic information. It is NOT recommended to share the experience of Positions 1 and 2 with the actual partner as this can be triggering. The Third Entity position only works if the person genuinely cares about the relationship.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 2: Third Entity (Pairs — Guided Imagery) ── -->
+  <div class="exercise-card" data-branch="b2" data-diff="intermediate" data-search="third entity pairs guided imagery silent visualization">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-2">Third Entity</span><h4>Third Entity Exercise (Pairs — Silent Guided Imagery)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-intermediate">Intermediate</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Allow both members of a pair to experience the Third Entity simultaneously without triggering each other, by working in silent guided format.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width:520px">
+          <!-- Person A triangle -->
+          <polygon points="140,40 50,220 230,220" fill="none" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.4"/>
+          <circle cx="140" cy="40" r="20" fill="#1a1816" stroke="#7eb8a0" stroke-width="2"/>
+          <text x="140" y="44" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="8" font-weight="700">3rd</text>
+          <circle cx="50" cy="220" r="20" fill="#1a1816" stroke="#c9a96e" stroke-width="2"/>
+          <text x="50" y="224" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">SELF</text>
+          <circle cx="230" cy="220" r="20" fill="#1a1816" stroke="#6ea3c9" stroke-width="2"/>
+          <text x="230" y="224" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8" font-weight="700">OTHER</text>
+          <text x="140" y="252" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="14" font-weight="600">Partner A</text>
+          <!-- Silence divider -->
+          <line x1="280" y1="20" x2="280" y2="240" stroke="#2e2a24" stroke-width="2" stroke-dasharray="4,4"/>
+          <text x="280" y="268" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="10" font-style="italic">S I L E N C E</text>
+          <!-- Person B triangle -->
+          <polygon points="420,40 330,220 510,220" fill="none" stroke="#c9a96e" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.4"/>
+          <circle cx="420" cy="40" r="20" fill="#1a1816" stroke="#7eb8a0" stroke-width="2"/>
+          <text x="420" y="44" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="8" font-weight="700">3rd</text>
+          <circle cx="330" cy="220" r="20" fill="#1a1816" stroke="#c9a96e" stroke-width="2"/>
+          <text x="330" y="224" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">SELF</text>
+          <circle cx="510" cy="220" r="20" fill="#1a1816" stroke="#6ea3c9" stroke-width="2"/>
+          <text x="510" y="224" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8" font-weight="700">OTHER</text>
+          <text x="420" y="252" text-anchor="middle" fill="#6ea3c9" font-family="Cormorant Garamond" font-size="14" font-weight="600">Partner B</text>
+        </svg>
+        <div class="vis-caption">Both partners work their own triangle simultaneously in silence — uninfluenced by each other — then share in debrief</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>When working with a couple or business partnership. Especially when the issue is moderately heated, or when emotional intelligence is uneven between partners.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Silent format prevents escalation, allows each person an uninfluenced experience, and creates powerful revelations during the debrief when discoveries are shared.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Coach and clients agree on the topic — ensure both clients have agreed on the <em>identical</em> issue.</li>
+          <li>Clients choose separate places in the room to stake out their own triangle. "You will not interact with your partner. This is your chance to have your own experience. We work in silence."</li>
+          <li>Guide them through Position 1 (their own corner, speak silently to imagined partner). Pause 2–3 minutes.</li>
+          <li>Guide them to Position 2 (partner's corner, become the partner). Pause 2–3 minutes.</li>
+          <li>Return to Position 1 — "What else do you want to say?" Then back to Position 2 for a response.</li>
+          <li>Guide them to Position 3 (the Third Entity). Prompt: <em>"What does the relationship feel? What does it know? What does it need?"</em> Pause for each question.</li>
+          <li>Return to Position 1. "What is different? What is one action step?"</li>
+          <li>Bring clients back together. Debrief: "What was it like? When you stood as the Third Entity, how was that different? What action step did you choose?"</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Both partners access the relationship's wisdom independently, then discover remarkable convergence in the debrief. Creates shared language about the relationship as an entity.</p></div>
+      <div class="tip-box"><strong>Facilitator Tip:</strong> Do NOT have them share Positions 1 and 2 experiences — this can be triggering. Focus debrief on Position 3 discoveries and action steps. Since the exercise is silent, the coach has no way to know if someone is struggling — create a safe gesture they can use if they need help.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 3: Voice of the Team (Organisational Third Entity) ── -->
+  <div class="exercise-card" data-branch="b2" data-diff="intermediate" data-search="voice team organizational third entity empty chair">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-2">Third Entity</span><h4>Voice of the Team (Organisational Third Entity)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-intermediate">Intermediate</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Access the collective wisdom of a team or organisation beyond individual positions, using an empty chair to represent the system's voice.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
+          <!-- Team members in circle -->
+          <circle cx="210" cy="90" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="210" y="94" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">A</text>
+          <circle cx="320" cy="140" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="320" y="144" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">B</text>
+          <circle cx="340" cy="240" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="340" y="244" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">C</text>
+          <circle cx="260" cy="310" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="260" y="314" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">D</text>
+          <circle cx="150" cy="310" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="150" y="314" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">E</text>
+          <circle cx="80" cy="240" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="80" y="244" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">F</text>
+          <circle cx="90" cy="140" r="22" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="90" y="144" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="600">G</text>
+          <!-- Empty chair in centre -->
+          <rect x="175" y="180" width="60" height="48" rx="8" fill="none" stroke="#7eb8a0" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <text x="205" y="198" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="700">EMPTY</text>
+          <text x="205" y="211" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="700">CHAIR</text>
+          <text x="205" y="222" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="7">(Voice of Team)</text>
+          <!-- Arrow from member to chair -->
+          <path d="M192,126 C190,150 195,165 195,178" fill="none" stroke="#7eb8a0" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <path d="M120,155 C145,165 165,175 178,190" fill="none" stroke="#7eb8a0" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <!-- Glow around chair -->
+          <rect x="171" y="176" width="68" height="56" rx="12" fill="none" stroke="#7eb8a0" stroke-width="0.8" opacity="0.3"/>
+        </svg>
+        <div class="vis-caption">Team members sit in the empty chair to speak for the system — leaving their personal position behind</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>With teams comfortable with imaginative work; when the topic has multiple positions (not just two); when the topic is not too "hot." Best with 4+ people.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>The empty chair externalises the Third Entity, making it tangible. When members speak from that chair, they must leave their personal position behind — accessing a wisdom perspective that often resolves impasses.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Have everyone share their individual position on the topic. Spend enough time for full understanding.</li>
+          <li>Place an empty chair in the centre. Explain: "This is where the voice of the team lives — a living, breathing entity with its own perspective and wisdom, separate from any individual."</li>
+          <li>Instruct: "When you sit here, you leave your personal opinion behind. If what you say is the same as your personal position, you're probably NOT connecting with the team's voice."</li>
+          <li>Invite someone to sit in the chair. Prompt: <em>"What does the team need? What does it know that you all don't? If the team could say something to you, what would it be? What is trying to happen?"</em></li>
+          <li>Hear from several people. Ensure nobody uses the voice to advocate their personal position.</li>
+          <li>Harvest similarities and differences. Honour all viewpoints as part of the voice of the system.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Emergence of collective wisdom that transcends individual conflicts. Team members experience being part of something larger. Often produces breakthrough alignment moments.</p></div>
+      <div class="tip-box"><strong>Facilitator Tip:</strong> Don't spend too long — get some good answers and quit before it deteriorates. Context and induction are everything — this is a new idea for most people, so take time to explain the concept. If a team has only two positions, use the guided imagery pairs format instead.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 4: DTA ── -->
+  <div class="exercise-card" data-branch="b4" data-diff="foundational" data-search="DTA designing team alliance culture atmosphere co-responsibility">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-4">Systems Entry</span><h4>Designing the Team Alliance (DTA)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Collaboratively create the foundational platform — culture, co-responsibility, and behavioural agreements — from which all coaching work proceeds.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" style="max-width:540px">
+          <!-- DTA two pillars -->
+          <rect x="20" y="10" width="240" height="260" rx="10" fill="rgba(110,163,201,0.06)" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="140" y="38" text-anchor="middle" fill="#6ea3c9" font-family="Cormorant Garamond" font-size="16" font-weight="700">Part 1: Culture</text>
+          <text x="140" y="56" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="10">Atmosphere &amp; Values</text>
+          <!-- Culture items -->
+          <rect x="40" y="72" width="200" height="28" rx="4" fill="rgba(110,163,201,0.08)" stroke="rgba(110,163,201,0.2)" stroke-width="1"/>
+          <text x="140" y="90" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">🌤 What atmosphere do we want?</text>
+          <rect x="40" y="108" width="200" height="28" rx="4" fill="rgba(110,163,201,0.08)" stroke="rgba(110,163,201,0.2)" stroke-width="1"/>
+          <text x="140" y="126" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">💛 How do we want it to feel?</text>
+          <rect x="40" y="144" width="200" height="28" rx="4" fill="rgba(110,163,201,0.08)" stroke="rgba(110,163,201,0.2)" stroke-width="1"/>
+          <text x="140" y="162" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">🌊 How to be when it's difficult?</text>
+          <rect x="40" y="180" width="200" height="28" rx="4" fill="rgba(110,163,201,0.08)" stroke="rgba(110,163,201,0.2)" stroke-width="1"/>
+          <text x="140" y="198" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">🌱 What helps us flourish?</text>
+          <rect x="40" y="216" width="200" height="28" rx="4" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+          <text x="140" y="234" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10" font-weight="600">✓ How would you know you had that?</text>
+          <!-- Part 2 -->
+          <rect x="300" y="10" width="240" height="260" rx="10" fill="rgba(201,169,110,0.06)" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="420" y="38" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="16" font-weight="700">Part 2: Ownership</text>
+          <text x="420" y="56" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10">Co-responsibility &amp; Agreements</text>
+          <rect x="320" y="72" width="200" height="28" rx="4" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <text x="420" y="90" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">🤝 What can we count on from you?</text>
+          <rect x="320" y="108" width="200" height="28" rx="4" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <text x="420" y="126" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">📜 What do you commit to?</text>
+          <rect x="320" y="144" width="200" height="28" rx="4" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <text x="420" y="162" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">⚙ Conflict &amp; decision protocols</text>
+          <rect x="320" y="180" width="200" height="28" rx="4" fill="rgba(201,169,110,0.08)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <text x="420" y="198" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">📋 Behavioural ground rules</text>
+          <rect x="320" y="216" width="200" height="28" rx="4" fill="rgba(126,184,160,0.1)" stroke="rgba(126,184,160,0.3)" stroke-width="1"/>
+          <text x="420" y="234" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="10" font-weight="600">📌 Post visibly &amp; live by it!</text>
+          <!-- Bottom label -->
+          <text x="280" y="292" text-anchor="middle" fill="#9e9588" font-family="Cormorant Garamond" font-size="13" font-style="italic">A living document — reviewed and updated as circumstances change</text>
+        </svg>
+        <div class="vis-caption">The DTA has two pillars: creating shared culture (how we want to be) and shared ownership (what each commits to)</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>The very first step of every engagement. Also before any event: a meeting, a merger, a project launch, a family holiday. Reviewed and updated as circumstances change.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Teams with clear agreements about culture and conflict protocols outperform those without. The DTA increases positivity, cohesion, and accountability — because the team designed it themselves, they own it.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Identify the team's content agenda and park it. "Before we dive into the content…"</li>
+          <li>Create context: "We're going to create agreements for how you want to work together. This is a tool you can take home and use for any situation."</li>
+          <li><strong>Part 1 — Creating Culture:</strong> Ask: <em>"What culture/atmosphere do you want to create? How do you want it to feel? What values should it live by? How would you know you had that?"</em></li>
+          <li>Ask: <em>"How do you want to be together when things get difficult? Who do you want to be when there's conflict?"</em></li>
+          <li>Ask: <em>"What would help this team/partnership flourish?"</em></li>
+          <li><strong>Part 2 — Co-responsibility:</strong> <em>"What can each of you be counted on for? What will you commit to for one another?"</em></li>
+          <li><strong>Part 3 — Behavioural agreements:</strong> Ground rules around accountability, punctuality, cell phones, decision-making, conflict handling.</li>
+          <li>Document the DTA and post it where the team can see it regularly. Challenge the team to live by it.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>A living document that creates safety, clarity, and shared ownership. Increases trust so the team can tackle harder issues. Provides the platform the coach aligns with in the DCA.</p></div>
+      <div class="tip-box"><strong>Facilitator Tips:</strong> Keep the focus on how THEY will be, not how they want OTHER to be. A DTA is only effective if honoured — so also design accountability. RSI skills to use: Reading the Emotional Field, Normalising, Acknowledging the Partnership, Fading.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 5: Alignment Coaching ── -->
+  <div class="exercise-card" data-branch="b5" data-diff="intermediate" data-search="alignment coaching ventilation common interest problem solving positions">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-5">Alignment</span><h4>Alignment Coaching (3-Phase Process)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-intermediate">Intermediate</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Transform locked opponents into collaborators by ventilating emotions, discovering common interests, and repositioning the problem from between them to in front of them.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" style="max-width:580px">
+          <!-- Phase 1: Ventilate -->
+          <rect x="10" y="10" width="180" height="200" rx="8" fill="rgba(201,126,126,0.06)" stroke="#c97e7e" stroke-width="1.5"/>
+          <text x="100" y="35" text-anchor="middle" fill="#c97e7e" font-family="Cormorant Garamond" font-size="14" font-weight="700">Phase 1</text>
+          <text x="100" y="52" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="10" font-weight="600">VENTILATE</text>
+          <!-- Two people facing coach in middle -->
+          <circle cx="50" cy="120" r="16" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="50" y="124" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">A</text>
+          <circle cx="150" cy="120" r="16" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="150" y="124" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8" font-weight="700">B</text>
+          <circle cx="100" cy="165" r="14" fill="#1a1816" stroke="#b07eab" stroke-width="1.5"/>
+          <text x="100" y="168" text-anchor="middle" fill="#b07eab" font-family="DM Sans" font-size="7" font-weight="700">COACH</text>
+          <!-- Arrows: A→Coach, B→Coach -->
+          <line x1="62" y1="132" x2="90" y2="155" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="138" y1="132" x2="110" y2="155" stroke="#6ea3c9" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="100" y="197" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">Speak to coach, not each other</text>
+
+          <!-- Arrow Phase 1→2 -->
+          <text x="210" y="110" fill="#c9a96e" font-size="22">→</text>
+
+          <!-- Phase 2: Common Interest -->
+          <rect x="230" y="10" width="150" height="200" rx="8" fill="rgba(201,169,110,0.06)" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="305" y="35" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="14" font-weight="700">Phase 2</text>
+          <text x="305" y="52" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10" font-weight="600">FIND ALIGNMENT</text>
+          <!-- Positions vs Interest diagram -->
+          <rect x="250" y="70" width="50" height="24" rx="4" fill="rgba(201,126,126,0.15)"/>
+          <text x="275" y="86" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="8" font-weight="600">Pos. A</text>
+          <rect x="320" y="70" width="50" height="24" rx="4" fill="rgba(110,163,201,0.15)"/>
+          <text x="345" y="86" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8" font-weight="600">Pos. B</text>
+          <!-- Arrow down to shared interest -->
+          <line x1="275" y1="94" x2="305" y2="120" stroke="#c9a96e" stroke-width="1"/>
+          <line x1="345" y1="94" x2="305" y2="120" stroke="#c9a96e" stroke-width="1"/>
+          <ellipse cx="305" cy="138" rx="50" ry="20" fill="rgba(201,169,110,0.15)" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="305" y="135" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">COMMON</text>
+          <text x="305" y="146" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">INTEREST</text>
+          <text x="305" y="180" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">"Why is this important?"</text>
+          <text x="305" y="197" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">"What do you agree on?"</text>
+
+          <!-- Arrow Phase 2→3 -->
+          <text x="400" y="110" fill="#c9a96e" font-size="22">→</text>
+
+          <!-- Phase 3: Side by Side -->
+          <rect x="420" y="10" width="170" height="200" rx="8" fill="rgba(126,184,160,0.06)" stroke="#7eb8a0" stroke-width="1.5"/>
+          <text x="505" y="35" text-anchor="middle" fill="#7eb8a0" font-family="Cormorant Garamond" font-size="14" font-weight="700">Phase 3</text>
+          <text x="505" y="52" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="10" font-weight="600">SOLVE TOGETHER</text>
+          <!-- Side by side -->
+          <circle cx="475" cy="110" r="16" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="475" y="114" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="700">A</text>
+          <circle cx="535" cy="110" r="16" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="535" y="114" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="8" font-weight="700">B</text>
+          <!-- Issue out in front -->
+          <line x1="485" y1="128" x2="500" y2="158" stroke="#7eb8a0" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="525" y1="128" x2="510" y2="158" stroke="#7eb8a0" stroke-width="1" stroke-dasharray="3,2"/>
+          <ellipse cx="505" cy="172" rx="32" ry="16" fill="rgba(126,184,160,0.15)" stroke="#7eb8a0" stroke-width="1.5"/>
+          <text x="505" y="176" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="8" font-weight="700">ISSUE</text>
+          <text x="505" y="197" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">Side by side → Action steps</text>
+
+          <!-- Summary label -->
+          <text x="300" y="240" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="15" font-weight="700">The Shift: Issue Between Them → Issue In Front of Them</text>
+          <!-- Before/after mini diagram -->
+          <circle cx="140" cy="305" r="14" fill="#1a1816" stroke="#c9a96e" stroke-width="1"/>
+          <text x="140" y="309" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7">A</text>
+          <rect x="172" y="293" width="36" height="24" rx="4" fill="rgba(201,126,126,0.2)" stroke="#c97e7e" stroke-width="1"/>
+          <text x="190" y="308" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="7">ISSUE</text>
+          <circle cx="240" cy="305" r="14" fill="#1a1816" stroke="#6ea3c9" stroke-width="1"/>
+          <text x="240" y="309" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="7">B</text>
+          <text x="190" y="340" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="9" font-weight="600">❌ BEFORE</text>
+          <!-- Arrow -->
+          <text x="300" y="310" fill="#c9a96e" font-size="20">→</text>
+          <!-- After -->
+          <circle cx="360" cy="290" r="14" fill="#1a1816" stroke="#c9a96e" stroke-width="1"/>
+          <text x="360" y="294" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7">A</text>
+          <circle cx="400" cy="290" r="14" fill="#1a1816" stroke="#6ea3c9" stroke-width="1"/>
+          <text x="400" y="294" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="7">B</text>
+          <line x1="370" y1="306" x2="380" y2="330" stroke="#7eb8a0" stroke-width="1"/>
+          <line x1="390" y1="306" x2="380" y2="330" stroke="#7eb8a0" stroke-width="1"/>
+          <rect x="362" y="333" width="36" height="20" rx="4" fill="rgba(126,184,160,0.2)" stroke="#7eb8a0" stroke-width="1"/>
+          <text x="380" y="347" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="7">ISSUE</text>
+          <text x="380" y="370" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">✓ AFTER</text>
+        </svg>
+        <div class="vis-caption">Three-phase alignment: ventilate pressure → find the common interest beneath locked positions → sit side by side and solve together</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>Any time partners or team members are in conflict. Especially when positions are locked and direct conversation leads to escalation.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Drawn from mediation: people cannot think creatively while emotionally flooded. Ventilation releases pressure. Finding common interests creates a bridge. Physically repositioning makes the psychological shift tangible.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li><strong>Phase 1 — Setup &amp; Ventilate:</strong> Identify the issue. Provide context for the tool. Set up bilateral ventilation: partners speak to the coach (not each other), in short rounds. "What is going on for you? How does that make you feel?" Do at least two rounds. Shift with: <em>"When you hear that, what shows up for you?"</em></li>
+          <li><strong>Phase 2 — Discover Common Interest:</strong> If blaming occurs: <em>"Are you willing to resolve this without blame?"</em> — insist on it. Ask: <em>"Why is it important to resolve this? What do you already agree on?"</em> Reflect back common interests and experiences. Name the EF. Acknowledge the partnership throughout.</li>
+          <li><strong>Phase 3 — Problem Solving:</strong> Use a physical object to represent the issue. Let them briefly tug it between them (their conflict). Then move it out in front. Pull chairs side by side. <em>"You are now a team. How will you solve this together?"</em> Create concrete action steps.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Partners shift from adversaries to collaborators. The emotional field softens. Concrete agreements and action steps emerge from the alignment rather than from compromise or capitulation.</p></div>
+      <div class="tip-box"><strong>Facilitator Tips:</strong> The first rounds of ventilation need minimal coach input — let them hear themselves. Read and work with the EF throughout. "Seek higher ground" — find the larger relationship agenda that resolves polarisation. Fading is key: set context, then step back and let them work.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 6: Walking the Team Toxin Grid ── -->
+  <div class="exercise-card" data-branch="b6" data-diff="foundational" data-search="team toxins grid walking quadrant blaming defensiveness contempt stonewalling antidotes">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-6">Toxicity/Positivity</span><h4>Walking the Team Toxin Grid</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Help teams understand, take responsibility for, and consciously address their toxic communication patterns — as a system issue, not individual blame.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" style="max-width:500px">
+          <!-- Grid cross lines -->
+          <line x1="260" y1="30" x2="260" y2="330" stroke="#2e2a24" stroke-width="2"/>
+          <line x1="40" y1="180" x2="480" y2="180" stroke="#2e2a24" stroke-width="2"/>
+          <!-- Quadrant 1: Blaming (top-left) -->
+          <rect x="45" y="35" width="210" height="140" rx="8" fill="rgba(201,126,126,0.06)" stroke="rgba(201,126,126,0.2)" stroke-width="1"/>
+          <text x="150" y="62" text-anchor="middle" fill="#c97e7e" font-family="Cormorant Garamond" font-size="16" font-weight="700">⚡ BLAMING</text>
+          <text x="150" y="82" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">Attack, bullying, harsh start-up</text>
+          <text x="150" y="96" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">chronic criticalness, domination</text>
+          <text x="150" y="120" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">Antidote: Complain about behaviour</text>
+          <text x="150" y="134" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9">not person. Use COIN. Make requests.</text>
+          <!-- Quadrant 2: Defensiveness (top-right) -->
+          <rect x="265" y="35" width="210" height="140" rx="8" fill="rgba(201,184,110,0.06)" stroke="rgba(201,184,110,0.2)" stroke-width="1"/>
+          <text x="370" y="62" text-anchor="middle" fill="#c9b86e" font-family="Cormorant Garamond" font-size="16" font-weight="700">🛡 DEFENSIVENESS</text>
+          <text x="370" y="82" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">Not open to influence, deflection</text>
+          <text x="370" y="96" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">"It's not me, it's you"</text>
+          <text x="370" y="120" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">Antidote: Search for the 2% truth.</text>
+          <text x="370" y="134" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9">Active listening. Ask for clarification.</text>
+          <!-- Quadrant 3: Contempt (bottom-left) -->
+          <rect x="45" y="185" width="210" height="140" rx="8" fill="rgba(176,126,171,0.06)" stroke="rgba(176,126,171,0.2)" stroke-width="1"/>
+          <text x="150" y="212" text-anchor="middle" fill="#b07eab" font-family="Cormorant Garamond" font-size="16" font-weight="700">💀 CONTEMPT</text>
+          <text x="150" y="232" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">Hostile gossip, sarcasm, belittling</text>
+          <text x="150" y="246" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">undermining — MOST TOXIC</text>
+          <text x="150" y="270" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">Antidote: Build culture of fondness</text>
+          <text x="150" y="284" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9">and admiration. Respect is given.</text>
+          <!-- Quadrant 4: Stonewalling (bottom-right) -->
+          <rect x="265" y="185" width="210" height="140" rx="8" fill="rgba(126,142,201,0.06)" stroke="rgba(126,142,201,0.2)" stroke-width="1"/>
+          <text x="370" y="212" text-anchor="middle" fill="#7e8ec9" font-family="Cormorant Garamond" font-size="16" font-weight="700">🧊 STONEWALLING</text>
+          <text x="370" y="232" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">Avoidance, withdrawal, silence</text>
+          <text x="370" y="246" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">disengagement, withholding</text>
+          <text x="370" y="270" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">Antidote: Self-soothe. Name the fear.</text>
+          <text x="370" y="284" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9">Design safety to speak directly.</text>
+          <!-- 5th toxin: Flooding -->
+          <rect x="160" y="340" width="200" height="48" rx="8" fill="rgba(201,169,110,0.06)" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="260" y="362" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="14" font-weight="700">🌊 FLOODING</text>
+          <text x="260" y="379" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="9">Emotional overwhelm → take a break, return later</text>
+          <!-- Little people icons stepping into quadrants -->
+          <circle cx="100" cy="170" r="6" fill="#c9a96e"/>
+          <line x1="100" y1="176" x2="100" y2="188" stroke="#c9a96e" stroke-width="1.5"/>
+          <circle cx="310" cy="170" r="6" fill="#c9a96e"/>
+          <line x1="310" y1="176" x2="310" y2="188" stroke="#c9a96e" stroke-width="1.5"/>
+        </svg>
+        <div class="vis-caption">The Toxin Grid: team members physically step into the quadrant they recognise — first for the team, then individually. Each toxin has an antidote.</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>After educating the team about the research on positivity, toxins, and the 5:1 ratio. When the team is ready to look honestly at its communication patterns. Before developing a Conflict Protocol.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>By making toxins visible and systemic (not personal), the exercise normalises them, reduces shame, and creates shared ownership. The playful, physical format bypasses defensiveness. Leads naturally to constructive agreements.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li><strong>Educate first:</strong> Teach the team about the four toxins + flooding and the research. Normalise: all teams use some toxins.</li>
+          <li>Lay a quadrant on the floor — one space for each toxin. Label each with definitions.</li>
+          <li>"Step into the wedge you think the <em>team</em> most commonly occupies." What's the stance, sound, gesture of that toxin? Keep it playful! What situations bring it out?</li>
+          <li>"What is the <em>belief</em> behind this toxin? How is it trying to be helpful?" (e.g., defensiveness because of feeling misunderstood). Hear from everyone.</li>
+          <li>Notice which toxin grids are NOT occupied — ask about them.</li>
+          <li>Now each team member goes to the toxin they <em>individually</em> most employ. What situations bring it out in them?</li>
+          <li>Review antidotes to each toxin.</li>
+          <li>Have the team develop a Conflict Protocol — a DTA for how they will handle conflict going forward.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Shared awareness of systemic toxin patterns. Reduced defensiveness about personal patterns. A team-owned Conflict Protocol with concrete, accountable agreements.</p></div>
+      <div class="tip-box"><strong>Facilitator Tips:</strong> Hold the metaskill of Playfulness throughout — this must feel light, not punitive. Leaders especially need lightness here. Toxins are a TEAM issue — own by the system. "How is this toxin trying to be helpful?" is the key reframe that reduces shame.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 7: Original Myth ── -->
+  <div class="exercise-card" data-branch="b6" data-diff="foundational" data-search="original myth positivity relationship story inspiration meaning">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-6">Toxicity/Positivity</span><h4>Original Myth Exercise</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Increase positivity by reconnecting partners or team members with the original inspiration that brought them together — jump-starting the fondness and appreciation system.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="max-width:500px">
+          <!-- Warm glow background -->
+          <defs>
+            <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" style="stop-color:#c9a96e;stop-opacity:0.08"/>
+              <stop offset="100%" style="stop-color:#0f0e0c;stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="260" cy="160" rx="240" ry="140" fill="url(#warmGlow)"/>
+          <!-- Central heart metaphor -->
+          <text x="260" y="50" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="18" font-weight="700">Journey Through the Original Myth</text>
+          <!-- Question flow as ascending path -->
+          <!-- Step 1 -->
+          <rect x="20" y="78" width="140" height="52" rx="6" fill="#1a1816" stroke="#c97e7e" stroke-width="1.5"/>
+          <text x="90" y="96" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="9" font-weight="700">① THE BEGINNING</text>
+          <text x="90" y="110" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">What brought you together?</text>
+          <text x="90" y="122" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">What did you first appreciate?</text>
+          <!-- Arrow -->
+          <path d="M160,104 L185,104" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Step 2 -->
+          <rect x="190" y="78" width="140" height="52" rx="6" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="260" y="96" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="9" font-weight="700">② NOW</text>
+          <text x="260" y="110" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">What do you love / admire</text>
+          <text x="260" y="122" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">about each other now?</text>
+          <!-- Arrow -->
+          <path d="M330,104 L355,104" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Step 3 -->
+          <rect x="360" y="78" width="140" height="52" rx="6" fill="#1a1816" stroke="#7eb8a0" stroke-width="1.5"/>
+          <text x="430" y="96" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="700">③ PURPOSE</text>
+          <text x="430" y="110" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Why were you brought</text>
+          <text x="430" y="122" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">together at this time?</text>
+          <!-- Step 4 — The Metaphor (big, centered) -->
+          <path d="M260,130 L260,155" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+          <rect x="140" y="160" width="240" height="60" rx="10" fill="rgba(201,169,110,0.1)" stroke="#c9a96e" stroke-width="2"/>
+          <text x="260" y="182" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="16" font-weight="700">④ THE METAPHOR</text>
+          <text x="260" y="202" text-anchor="middle" fill="#e8e0d4" font-family="DM Sans" font-size="10">"Boil it down to one name or image"</text>
+          <!-- Step 5 & 6 -->
+          <path d="M260,220 L260,242" stroke="#c9a96e" stroke-width="1" stroke-dasharray="3,2"/>
+          <rect x="160" y="248" width="200" height="44" rx="6" fill="#1a1816" stroke="#b07eab" stroke-width="1.5"/>
+          <text x="260" y="268" text-anchor="middle" fill="#b07eab" font-family="DM Sans" font-size="9" font-weight="700">⑤ SHARE IT</text>
+          <text x="260" y="282" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Imagine telling your partner / team → then do it</text>
+          <!-- Bottom note -->
+          <text x="260" y="312" text-anchor="middle" fill="#9e9588" font-family="Cormorant Garamond" font-size="13" font-style="italic">Metaskills: Enquiry, Awareness, and Heart</text>
+        </svg>
+        <div class="vis-caption">The Original Myth arc: from how it began → what's appreciated now → why you exist together → distil into one metaphor → share it</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>When the EF is cool or depleted; when appreciation has faded; when a team is burnt out; particularly powerful with non-profits and service organisations. Works for intimate and work partnerships.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Connecting with the original story taps into deep, meaningful positive associations. It restores mutual respect, affection, and admiration — Gottman's research shows these are the foundation of relationship resilience.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step (Single Client)</div>
+        <ol class="step-list">
+          <li>Step into a metaskill of Enquiry and Heart.</li>
+          <li><em>"What circumstances brought you together? What did you first fall in love with / appreciate? What were the early powerful experiences?"</em></li>
+          <li><em>"What do you love/admire/appreciate about the other (or team/company) now?"</em></li>
+          <li><em>"Why did the universe bring you together at this time? What is unique about this relationship? What role does it play in the world?"</em></li>
+          <li><em>"Boil everything down to a metaphor or name characterising the best of your relationship."</em></li>
+          <li><em>"Imagine telling your partner/team what you just told me. What would that be like?"</em></li>
+          <li>Forward the action: encourage them to actually share this with their partner or team.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step (Team)</div>
+        <ol class="step-list">
+          <li><em>"What initially attracted you to this organisation? What did you first appreciate about working together?"</em></li>
+          <li><em>"What were the early experiences you remember?"</em></li>
+          <li><em>"What do you admire/appreciate about each other now?"</em></li>
+          <li><em>"Why was this team brought together at this time? What is unique about this group?"</em></li>
+          <li><em>"What is the quest or mission this team must embrace?"</em></li>
+          <li><em>"What metaphor or iconic figure would characterise the very best expression of this team?"</em></li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>A warmed Emotional Field, renewed sense of purpose, strong positive associations. The metaphor or name becomes a touchstone the team can return to in difficult times.</p></div>
+      <div class="tip-box"><strong>Facilitator Tip:</strong> Bring Heart. This exercise is about feeling, not thinking. Allow silences. Let people be moved by their own memories. The metaphor question often produces the most powerful moment — don't rush it.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 8: Informal Constellation ── -->
+  <div class="exercise-card" data-branch="b7" data-diff="foundational" data-search="informal constellation voting feet establishing unfolding resolving snapshot">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-7">Constellations</span><h4>Informal Constellation Exercise</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Get a rapid, nonverbal snapshot of how a system is expressed around a topic, bypassing verbal dominance and hearing all voices including the quiet ones.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 580 360" xmlns="http://www.w3.org/2000/svg" style="max-width:560px">
+          <!-- Three concentric rings showing the 3 questions -->
+          <!-- Ring labels at top -->
+          <text x="290" y="22" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="16" font-weight="700">Three Questions — Vote with Your Feet</text>
+
+          <!-- Q1: Establishing -->
+          <rect x="10" y="42" width="175" height="300" rx="8" fill="rgba(201,126,126,0.05)" stroke="rgba(201,126,126,0.3)" stroke-width="1"/>
+          <text x="97" y="65" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="10" font-weight="700">Q1: ESTABLISHING</text>
+          <text x="97" y="80" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">"How impacted are you?"</text>
+          <!-- Concentric circles -->
+          <circle cx="97" cy="190" r="90" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="97" cy="190" r="60" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="97" cy="190" r="30" fill="none" stroke="#c97e7e" stroke-width="1"/>
+          <!-- Topic in centre -->
+          <circle cx="97" cy="190" r="14" fill="rgba(201,126,126,0.2)" stroke="#c97e7e" stroke-width="1"/>
+          <text x="97" y="193" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="6" font-weight="700">TOPIC</text>
+          <!-- People scattered -->
+          <circle cx="97" cy="155" r="6" fill="#c9a96e"/><circle cx="75" cy="175" r="6" fill="#c9a96e"/>
+          <circle cx="130" cy="225" r="6" fill="#c9a96e"/><circle cx="55" cy="240" r="6" fill="#c9a96e"/>
+          <circle cx="140" cy="140" r="6" fill="#c9a96e"/>
+          <text x="97" y="310" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Close = high impact</text>
+          <text x="97" y="324" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Poll: "Why here? What's it like?"</text>
+
+          <!-- Q2: Unfolding -->
+          <rect x="200" y="42" width="175" height="300" rx="8" fill="rgba(201,169,110,0.05)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+          <text x="287" y="65" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10" font-weight="700">Q2: UNFOLDING</text>
+          <text x="287" y="80" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">"How active are you?"</text>
+          <circle cx="287" cy="190" r="90" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="287" cy="190" r="60" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="287" cy="190" r="30" fill="none" stroke="#c9a96e" stroke-width="1"/>
+          <circle cx="287" cy="190" r="14" fill="rgba(201,169,110,0.2)" stroke="#c9a96e" stroke-width="1"/>
+          <text x="287" y="193" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="6" font-weight="700">TOPIC</text>
+          <!-- People shifted -->
+          <circle cx="287" cy="230" r="6" fill="#c9a96e"/><circle cx="320" cy="250" r="6" fill="#c9a96e"/>
+          <circle cx="250" cy="260" r="6" fill="#c9a96e"/><circle cx="310" cy="145" r="6" fill="#c9a96e"/>
+          <circle cx="260" cy="150" r="6" fill="#c9a96e"/>
+          <text x="287" y="310" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">People MOVE → new positions</text>
+          <text x="287" y="324" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Poll again from centre out</text>
+
+          <!-- Q3: Resolving -->
+          <rect x="390" y="42" width="180" height="300" rx="8" fill="rgba(126,184,160,0.05)" stroke="rgba(126,184,160,0.3)" stroke-width="1"/>
+          <text x="480" y="65" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="10" font-weight="700">Q3: RESOLVING</text>
+          <text x="480" y="80" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">"How active do you WANT to be?"</text>
+          <circle cx="480" cy="190" r="90" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="480" cy="190" r="60" fill="none" stroke="#2e2a24" stroke-width="1" stroke-dasharray="4,3"/>
+          <circle cx="480" cy="190" r="30" fill="none" stroke="#7eb8a0" stroke-width="1"/>
+          <circle cx="480" cy="190" r="14" fill="rgba(126,184,160,0.2)" stroke="#7eb8a0" stroke-width="1"/>
+          <text x="480" y="193" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="6" font-weight="700">TOPIC</text>
+          <!-- People clustered closer -->
+          <circle cx="480" cy="165" r="6" fill="#c9a96e"/><circle cx="465" cy="175" r="6" fill="#c9a96e"/>
+          <circle cx="498" cy="178" r="6" fill="#c9a96e"/><circle cx="475" cy="210" r="6" fill="#c9a96e"/>
+          <circle cx="500" cy="150" r="6" fill="#c9a96e"/>
+          <text x="480" y="310" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">→ Pair up → Action steps</text>
+          <text x="480" y="324" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">→ Create task forces</text>
+          <!-- Arrows between columns -->
+          <text x="189" y="190" fill="#c9a96e" font-size="18">→</text>
+          <text x="378" y="190" fill="#c9a96e" font-size="18">→</text>
+        </svg>
+        <div class="vis-caption">Three rounds of movement: how impacted → how active → how active you WANT to be. Each round is polled from centre outward.</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>With groups of 4+ members. For any topic the system wants to explore. When you need fast data about the system's relationship to an issue. When verbal discussions have stalled.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>People "vote with their feet" — bypassing the verbal channel, representing quiet voices equally, and giving the system a visual picture of itself that would take hours to surface through conversation.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li><strong>Set context:</strong> Safety, no judgement, this is a snapshot of the system. All positions are valid.</li>
+          <li>Choose the topic. Write it on paper and place it in the centre of the room.</li>
+          <li><strong>Establishing Question:</strong> <em>"How impacted/concerned are you by [topic]?"</em> Close to centre = very impacted, further out = less. Poll: <em>"Why are you standing where you are, and what's that like?"</em> Start from centre outward.</li>
+          <li><strong>Unfolding Question:</strong> <em>"How effective/active are you in doing something about [topic]?"</em> Move again. Poll the same way.</li>
+          <li><strong>Resolving Question:</strong> <em>"How effective/active do you WANT to be?"</em> Move again. Poll.</li>
+          <li><strong>Coaching Conversation:</strong> Inner work: "What would help you move to this position?" Then pair up with 1–2 people nearby: share what's important about this position and what action/intention you can bring.</li>
+          <li>Poll 3–4 participants for actions. Create task forces or working groups from responses.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Visual revelation of how the system actually relates to the topic. Quiet voices participate equally. Unexpected patterns emerge. Concrete action steps and task forces. The system sees itself and can begin to self-correct.</p></div>
+      <div class="tip-box"><strong>Facilitator Tips:</strong> No crosstalk during the exercise. Remind of no-judgement zone before each question. Poll from centre outward. Appreciate each contribution equally. If someone is isolated (outlier position), help the system manage its discomfort with that diversity — the outlier often carries crucial data. Don't over-process — keep it moving.</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 9: String Exercise ── -->
+  <div class="exercise-card" data-branch="b2" data-diff="foundational" data-search="string exercise web interdependence third entity demonstration net">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-2">Third Entity</span><h4>String Exercise</h4></div>
+      </div>
+      <span class="difficulty-tag diff-foundational">Foundational</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Viscerally demonstrate the Third Entity and interdependence — showing where the systems coach puts their focus (on the string/connection, not the spider/individual).</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" style="max-width:580px">
+          <text x="300" y="18" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="15" font-weight="700">Progression: Solo → Pairs → Web</text>
+          <!-- Stage 1: Solo (EQ) -->
+          <rect x="10" y="32" width="170" height="185" rx="8" fill="rgba(201,169,110,0.05)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+          <text x="95" y="55" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="10" font-weight="700">SOLO (EQ)</text>
+          <!-- Hand L and Hand R with string -->
+          <circle cx="55" cy="120" r="14" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="55" y="124" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7">L</text>
+          <circle cx="135" cy="120" r="14" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="135" y="124" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7">R</text>
+          <path d="M69,120 C80,135 110,135 121,120" fill="none" stroke="#c9a96e" stroke-width="2.5"/>
+          <text x="95" y="160" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Left vs. Right hand</text>
+          <text x="95" y="174" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Internal system</text>
+          <text x="95" y="206" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="600">Focus: self-awareness</text>
+          <!-- Arrow -->
+          <text x="190" y="125" fill="#c9a96e" font-size="18">→</text>
+
+          <!-- Stage 2: Pairs (SI) -->
+          <rect x="210" y="32" width="170" height="185" rx="8" fill="rgba(126,184,160,0.05)" stroke="rgba(126,184,160,0.2)" stroke-width="1"/>
+          <text x="295" y="55" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="10" font-weight="700">PAIRS (SI)</text>
+          <circle cx="250" cy="110" r="14" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="250" y="114" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7">A</text>
+          <circle cx="340" cy="110" r="14" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="340" y="114" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="7">B</text>
+          <path d="M264,110 C280,130 310,130 326,110" fill="none" stroke="#7eb8a0" stroke-width="2.5"/>
+          <text x="295" y="145" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="7" font-style="italic">The string IS the 3rd Entity</text>
+          <text x="295" y="165" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Conversation through string</text>
+          <text x="295" y="179" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">in silence</text>
+          <text x="295" y="206" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="8" font-weight="600">Focus: interdependence</text>
+          <!-- Arrow -->
+          <text x="390" y="125" fill="#c9a96e" font-size="18">→</text>
+
+          <!-- Stage 3: Web (RSI) -->
+          <rect x="410" y="32" width="180" height="185" rx="8" fill="rgba(126,142,201,0.05)" stroke="rgba(126,142,201,0.2)" stroke-width="1"/>
+          <text x="500" y="55" text-anchor="middle" fill="#7e8ec9" font-family="DM Sans" font-size="10" font-weight="700">WEB (RSI)</text>
+          <!-- Web of connected nodes -->
+          <circle cx="460" cy="95" r="10" fill="#1a1816" stroke="#c9a96e" stroke-width="1.2"/>
+          <circle cx="540" cy="95" r="10" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.2"/>
+          <circle cx="500" cy="75" r="10" fill="#1a1816" stroke="#b07eab" stroke-width="1.2"/>
+          <circle cx="470" cy="145" r="10" fill="#1a1816" stroke="#c97e7e" stroke-width="1.2"/>
+          <circle cx="530" cy="145" r="10" fill="#1a1816" stroke="#c9b86e" stroke-width="1.2"/>
+          <circle cx="500" cy="165" r="10" fill="#1a1816" stroke="#7eb8a0" stroke-width="1.2"/>
+          <!-- Web lines -->
+          <line x1="460" y1="95" x2="540" y2="95" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="460" y1="95" x2="500" y2="75" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="540" y1="95" x2="500" y2="75" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="460" y1="95" x2="470" y2="145" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="540" y1="95" x2="530" y2="145" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="470" y1="145" x2="530" y2="145" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="470" y1="145" x2="500" y2="165" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="530" y1="145" x2="500" y2="165" stroke="#7e8ec9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="500" y1="75" x2="470" y2="145" stroke="#7e8ec9" stroke-width="1.5" opacity="0.3"/>
+          <line x1="500" y1="75" x2="530" y2="145" stroke="#7e8ec9" stroke-width="1.5" opacity="0.3"/>
+          <text x="500" y="192" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Touch one → all feel it</text>
+          <text x="500" y="206" text-anchor="middle" fill="#7e8ec9" font-family="DM Sans" font-size="8" font-weight="600">Focus: the web IS the 3rd Entity</text>
+        </svg>
+        <div class="vis-caption">EQ (my internal system) → SI (partnership through string) → RSI (the web/net as living system). Sharp focus stays on the connections, not the individuals.</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>Early in an engagement to introduce systems thinking. Excellent icebreaker and paradigm-shift moment. Works with any group size.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Physical, experiential, hard to intellectualise. Participants literally feel the impact of one person's actions on the whole web. The experience of someone letting go (leaving the team) is viscerally felt by everyone.</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Context: "A system is a group of interdependent people with a common purpose. This exercise lets you experience that."</li>
+          <li><strong>Solo (EQ):</strong> Hold string in both hands. Play with it. "What if left hand wants to pull one way and right the other?"</li>
+          <li><strong>Pairs (SI):</strong> Connect strings in silence. Have a conversation through the string. "Notice who is active, who less so. What happens when you yank or go slack?" Brief debrief.</li>
+          <li><strong>Web (RSI):</strong> Connect 3+ pairs into a web in silence. "Your web needs to catch something — that's your common purpose. What's the ideal tension?" Touch one person to have them let go — feel the impact (like someone leaving the team). Then reintroduce them to another group.</li>
+          <li>Drop the string. Feel the invisible strings still connecting you.</li>
+          <li>Debrief: "What did you learn? What system experiences from your real life are like that string?"</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Participants viscerally understand interdependence, the Third Entity (the string/connection), and how individual actions ripple through the whole system. Powerful metaphor they carry forward.</p></div>
+      <div class="tip-box"><strong>Facilitator Tip:</strong> Notice the different colours of string in the web — "Are any of you a minority? What's that like?" This opens diversity conversations naturally. End by asking: "How many of you had to work with a system to be here today?"</div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISE 10: Phone Constellation (One Person) ── -->
+  <div class="exercise-card" data-branch="b7" data-diff="intermediate" data-search="phone constellation objects desk one person remote individual">
+    <div class="exercise-header" onclick="toggleCard(this)">
+      <div class="exercise-header-left">
+        <span class="tool-icon">🔧</span>
+        <div><span class="branch-tag bt-7">Constellations</span><h4>Constellating a System on the Phone (One Person)</h4></div>
+      </div>
+      <span class="difficulty-tag diff-intermediate">Intermediate</span>
+      <span class="toggle-arrow" style="margin-left:12px">▾</span>
+    </div>
+    <div class="exercise-body">
+      <div class="card-section"><div class="card-section-label">Purpose</div><p>Enable an individual to visually map and then reshape their relationship system using objects on a desk — works for remote/phone coaching.</p></div>
+
+      <div class="exercise-visual">
+        <svg viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg" style="max-width:540px">
+          <text x="280" y="20" text-anchor="middle" fill="#c9a96e" font-family="Cormorant Garamond" font-size="15" font-weight="700">Current Constellation → Desired Constellation</text>
+          <!-- BEFORE: Current -->
+          <rect x="15" y="40" width="240" height="250" rx="10" fill="rgba(201,126,126,0.04)" stroke="rgba(201,126,126,0.3)" stroke-width="1.5"/>
+          <text x="135" y="62" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="11" font-weight="700">CURRENT STATE</text>
+          <!-- Desk -->
+          <rect x="35" y="80" width="200" height="140" rx="6" fill="rgba(46,42,36,0.4)" stroke="#2e2a24" stroke-width="1"/>
+          <text x="135" y="100" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">desk / table</text>
+          <!-- Objects representing people -->
+          <rect x="60" y="115" width="24" height="30" rx="4" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="72" y="134" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7" font-weight="700">ME</text>
+          <circle cx="170" cy="135" r="14" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="170" y="138" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="7">Boss</text>
+          <polygon points="120,170 110,195 130,195" fill="#1a1816" stroke="#b07eab" stroke-width="1.5"/>
+          <text x="120" y="188" text-anchor="middle" fill="#b07eab" font-family="DM Sans" font-size="6">Team</text>
+          <rect x="180" y="175" width="20" height="20" rx="2" fill="#1a1816" stroke="#c97e7e" stroke-width="1.5"/>
+          <text x="190" y="189" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="6">$</text>
+          <!-- Distance and tension indicators -->
+          <line x1="84" y1="130" x2="156" y2="135" stroke="#c97e7e" stroke-width="1" stroke-dasharray="3,2" opacity="0.5"/>
+          <text x="135" y="237" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">Objects show distance &amp; closeness</text>
+          <text x="135" y="251" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">"Step in" — speak as each one</text>
+          <text x="135" y="275" text-anchor="middle" fill="#c97e7e" font-family="DM Sans" font-size="9" font-weight="600">Harvest wisdom from each voice</text>
+
+          <!-- Arrow between -->
+          <text x="273" y="170" fill="#c9a96e" font-size="28">→</text>
+          <text x="275" y="195" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="8" font-weight="600">MOVE</text>
+
+          <!-- AFTER: Desired -->
+          <rect x="305" y="40" width="240" height="250" rx="10" fill="rgba(126,184,160,0.04)" stroke="rgba(126,184,160,0.3)" stroke-width="1.5"/>
+          <text x="425" y="62" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="11" font-weight="700">DESIRED STATE</text>
+          <!-- Desk -->
+          <rect x="325" y="80" width="200" height="140" rx="6" fill="rgba(46,42,36,0.4)" stroke="#2e2a24" stroke-width="1"/>
+          <text x="425" y="100" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8" font-style="italic">client rearranges objects</text>
+          <!-- Objects closer/aligned -->
+          <rect x="370" y="120" width="24" height="30" rx="4" fill="#1a1816" stroke="#c9a96e" stroke-width="1.5"/>
+          <text x="382" y="139" text-anchor="middle" fill="#c9a96e" font-family="DM Sans" font-size="7" font-weight="700">ME</text>
+          <circle cx="430" cy="140" r="14" fill="#1a1816" stroke="#6ea3c9" stroke-width="1.5"/>
+          <text x="430" y="143" text-anchor="middle" fill="#6ea3c9" font-family="DM Sans" font-size="7">Boss</text>
+          <polygon points="410,170 400,195 420,195" fill="#1a1816" stroke="#b07eab" stroke-width="1.5"/>
+          <text x="410" y="188" text-anchor="middle" fill="#b07eab" font-family="DM Sans" font-size="6">Team</text>
+          <rect x="470" y="130" width="20" height="20" rx="2" fill="#1a1816" stroke="#7eb8a0" stroke-width="1.5"/>
+          <text x="480" y="144" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="6">$</text>
+          <!-- Connection lines (healthier) -->
+          <line x1="394" y1="135" x2="416" y2="140" stroke="#7eb8a0" stroke-width="1.5" opacity="0.5"/>
+          <text x="425" y="237" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">"Step in" again — what's different?</text>
+          <text x="425" y="251" text-anchor="middle" fill="#9e9588" font-family="DM Sans" font-size="8">One action step this week</text>
+          <text x="425" y="275" text-anchor="middle" fill="#7eb8a0" font-family="DM Sans" font-size="9" font-weight="600">Create accountability</text>
+        </svg>
+        <div class="vis-caption">Objects on a desk represent the system. Client speaks from each position (first person), then physically rearranges to desired state.</div>
+      </div>
+
+      <div class="card-section"><div class="card-section-label">When to Use</div><p>Individual coaching sessions (phone or virtual). When a client needs to see the system they're in and explore new configurations. When physical group work isn't possible.</p></div>
+      <div class="card-section"><div class="card-section-label">Why It Works</div><p>Objects externalise the system, making invisible dynamics visible. Speaking from each position (first person) harvests the wisdom of different perspectives. Moving objects empowers the client to become "response-able."</p></div>
+      <div class="card-section"><div class="card-section-label">Step-by-Step</div>
+        <ol class="step-list">
+          <li>Client chooses a significant relationship needing change. They need a desk or table and various objects (paperclips, figures, etc.).</li>
+          <li>Pick objects to represent themselves first, then significant people, forces, or events in the system. Place them showing distance/closeness and posture/attitude.</li>
+          <li>"Step into the system" — speak from the first-person perspective of each member, starting with themselves. Harvest the wisdom from each voice.</li>
+          <li>Invite the client to move the objects to a new constellation that feels better — becoming "response-able" for the system's shape.</li>
+          <li>"Step into the system" again — harvest what this new constellation feels like from each perspective.</li>
+          <li>Choose one concrete action to begin bringing the real-life system into this new alignment within the next week.</li>
+          <li>Create accountability for that step.</li>
+        </ol>
+      </div>
+      <div class="card-section"><div class="card-section-label">Expected Outcome</div><p>Client gains visual clarity on their system's dynamics, discovers perspectives they hadn't considered, and takes ownership of one concrete step toward desired change.</p></div>
+      <div class="tip-box"><strong>Facilitator Tip:</strong> The description of posture/attitude is crucial — "How would this figure be standing? What expression would it have?" This deepens the embodied experience even in a remote format.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════ JAVASCRIPT ════════════ -->
+<script>
+function showPillar(id) {
+  document.querySelectorAll('.pillar').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.topnav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleCard(el) {
+  const card = el.closest('.concept-card, .exercise-card');
+  card.classList.toggle('open');
+}
+
+function searchAll(query) {
+  query = query.toLowerCase().trim();
+  document.querySelectorAll('.concept-card, .exercise-card').forEach(card => {
+    const text = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+    card.style.display = (!query || text.includes(query)) ? '' : 'none';
+  });
+}
+
+function filterExercises(filter, btn) {
+  // Update active button
+  document.querySelectorAll('.filter-bar .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  document.querySelectorAll('#p3 .exercise-card').forEach(card => {
+    if (filter === 'all') {
+      card.style.display = '';
+    } else if (filter === 'foundational' || filter === 'intermediate') {
+      card.style.display = card.dataset.diff === filter ? '' : 'none';
+    } else {
+      card.style.display = card.dataset.branch === filter ? '' : 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
